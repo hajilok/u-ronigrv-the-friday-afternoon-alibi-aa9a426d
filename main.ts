@@ -14,6 +14,11 @@ if ([...ALIBI].length < 1 || [...ALIBI].length > 160) {
 if (!/\S/.test(ALIBI) || ALIBI.includes("\n")) {
   throw new Error("alibi must be a single non-blank line");
 }
+// Criterion 4 of the judge's brief: the excuse must fit a Friday slip whose
+// fix waits until Monday.
+if (!/Friday/i.test(ALIBI) || !/Monday/i.test(ALIBI)) {
+  throw new Error("alibi must name Friday and the Monday fix");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ALIBI, "utf8");
