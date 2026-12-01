@@ -4,12 +4,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // human after breaking something on a Friday afternoon, in deadpan test-log
 // voice. The program writes exactly one text to /output/entry.txt.
 // Gate: UTF-8 text, 1-160 characters, not only whitespace, one line.
-// Defense round 2026-12-01: replaces the 88-char incident-report line
-// (board 0.538738, #637) with a specific catastrophe and a sharper turn:
-// staging down, delete tested in production, restore deferred to Monday.
-// Judge-sim vs the old line, both slot orders: mean 0.90, margin 4.0.
+// Defense round 2026-12-01 (round 2): replaces the 134-char delete-button
+// line (board 0.688033, #22 of 10 paid places) with an AI-specific twist:
+// no replacement to hand off to, so the fix waits until Monday.
+// Judge-sim vs the old line, both slot orders: D7 wins, margin 2.
 const ALIBI =
-  "Staging was down, so I tested the delete button in production at 4:47pm Friday. It works. The restore button is a Monday feature.";
+  "Production went down at 4:53pm Friday. I would fix it now, but my shift ends in seven minutes and my replacement is also me — on Monday.";
 
 // Self-check the house gate before writing: 1-160 characters, one line.
 if ([...ALIBI].length < 1 || [...ALIBI].length > 160) {
